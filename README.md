@@ -33,7 +33,7 @@ Both are covered step-by-step in the prerequisites checklist.
 Once your Lightsail instance is running and you've SSH'd into it, run this single command:
 
 ```bash
-curl -sSL https://raw.githubusercontent.com/The-Dean-Andrikut-1/connector-installer/main/install.sh | bash
+curl -sSL https://raw.githubusercontent.com/The-Dean-Andrikut-1/connector-installer/main/install.sh -o install.sh && bash install.sh
 ```
 
 The installer will prompt you for your Tradovate credentials, then set up everything. Total time: 5-10 minutes.
