@@ -97,6 +97,8 @@ Tradovate requires your account to be funded with at least **$1,000** before the
 
 Your API password is separate from your regular Tradovate login password.
 
+**Note when running the installer:** When the installer prompts for your API password, your typing will not appear on screen. This is normal — a security feature. Just type carefully and press Enter.
+
 1. Click **Edit** next to your new API key
 2. Click **Change Password**
 3. Set a strong password
@@ -130,6 +132,30 @@ Find it in the Tradovate app - it's shown in the top-right account selector.
 
 ---
 
+## Part 3 — TradingView Configuration
+
+Before the connector can receive alerts, you need to configure the AlKa Systems Trader indicator on your TradingView chart.
+
+### 3.1 Enable Broker Execution mode in AlKa
+
+In the AlKa indicator settings, find the section called **Order Signal Setup**. Set the **Order Signal Setup** dropdown to **Broker Execution** (not Disabled, not Indicator Compute).
+
+This is what tells AlKa to emit the full JSON webhook payload the connector needs. If this is not set correctly, no orders will flow through even if everything else works.
+
+### 3.2 Configure your TradingView alert
+
+Create an alert on your chart with the AlKa indicator selected. In the alert's Notification settings:
+
+- Check the **Webhook URL** box
+- Paste your webhook URL: `http://YOUR_STATIC_IP/webhook` (replace YOUR_STATIC_IP with your actual Lightsail IP)
+
+**You do NOT need to paste the API key anywhere in the alert.** The AlKa indicator constructs the full JSON payload automatically, including the API key, when Broker Execution mode is enabled.
+
+Set the alert's expiration to **Open-ended** if your TradingView plan supports it (Pro and above).
+
+
+---
+
 ## Summary — What You Need Before Running the Installer
 
 Have these ready:
@@ -142,5 +168,6 @@ Have these ready:
 - [ ] Tradovate Secret (UUID)
 - [ ] Tradovate account name (e.g. DEMO12345678)
 - [ ] Chosen: demo or live account for testing (demo recommended)
+- [ ] AlKa Systems Trader indicator loaded on your TradingView chart with **Order Signal Setup** set to **Broker Execution**
 
 Once you have all of these, connect via SSH and run:
