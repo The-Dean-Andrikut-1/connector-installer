@@ -93,16 +93,11 @@ Tradovate requires your account to be funded with at least **$1,000** before the
 
 **CRITICAL:** The Secret is shown ONLY ONCE. Save both the CID and Secret somewhere safe immediately. If you lose the Secret, you must revoke the key and generate a new one.
 
-### 2.4 Set API password
+### 2.4 About the password
 
-Your API password is separate from your regular Tradovate login password.
+The installer will ask for your Tradovate password. Use your **regular Tradovate login password** — the same one you use to log into trader.tradovate.com. There is no separate "API password" to set up.
 
-**Note when running the installer:** When the installer prompts for your API password, your typing will not appear on screen. This is normal — a security feature. Just type carefully and press Enter.
-
-1. Click **Edit** next to your new API key
-2. Click **Change Password**
-3. Set a strong password
-4. Save it — you'll need it during installation
+**Note when running the installer:** When the installer prompts for your password, your typing will not appear on screen. This is normal — a security feature. Just type carefully and press Enter.
 
 ### 2.5 Set API key permissions
 
@@ -162,8 +157,8 @@ Have these ready:
 
 - [ ] Static IP address of your Lightsail instance
 - [ ] SSH access to the instance (browser SSH is fine)
-- [ ] Tradovate API username
-- [ ] Tradovate API password (the dedicated one, not your login)
+- [ ] Tradovate login username
+- [ ] Tradovate login password (same one you use to log into trader.tradovate.com)
 - [ ] Tradovate CID (integer)
 - [ ] Tradovate Secret (UUID)
 - [ ] Tradovate account name (e.g. DEMO12345678)

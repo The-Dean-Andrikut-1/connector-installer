@@ -24,7 +24,7 @@ Click Update. Re-run the installer.
 
 **Cause 2: Wrong password.**
 
-The installer needs the **API password** you set on the API Access page, NOT your regular Tradovate login password. If you're not sure which you used, go to the API Access page and reset the API password.
+The installer needs your regular Tradovate login password — the same one you use to log into trader.tradovate.com. There is no separate API password to set up. If the login fails, reset your Tradovate password using the normal password reset flow.
 
 **Cause 3: Wrong account name.**
 

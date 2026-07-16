@@ -169,15 +169,15 @@ collect_credentials() {
     banner "Tradovate Credentials"
 
     echo "You will need the following from Tradovate (see prerequisites.md if you don't have them yet):"
-    echo "  - API username"
-    echo "  - API password (the dedicated one from Settings -> API Access)"
+    echo "  - Tradovate login username"
+    echo "  - Tradovate login password (same one you use to log into trader.tradovate.com)"
     echo "  - CID (integer)"
     echo "  - Secret (UUID, shown only once when the key was generated)"
     echo "  - Account name (e.g. DEMO12345678)"
     echo ""
 
-    prompt_required "Tradovate API username" TRVT_USER
-    prompt_password "Tradovate API password" TRVT_PASS
+    prompt_required "Tradovate login username" TRVT_USER
+    prompt_password "Tradovate login password" TRVT_PASS
     prompt_required "Tradovate CID (integer)" TRVT_CID
     prompt_required "Tradovate Secret (UUID)" TRVT_SECRET
     prompt_required "Tradovate account name (e.g. DEMO12345678)" TRVT_ACCOUNT_NAME
@@ -300,7 +300,7 @@ except Exception as e:
         echo ""
         echo "Common causes:"
         echo "  1. API key permissions not set on Tradovate (see troubleshooting.md)"
-        echo "  2. Wrong password (make sure you used the API password, not login password)"
+        echo "  2. Wrong password (use your regular Tradovate login password)"
         echo "  3. Wrong account name (must match exactly, e.g. DEMO12345678)"
         echo ""
         error "Fix the issue on Tradovate's site, then re-run this script."
