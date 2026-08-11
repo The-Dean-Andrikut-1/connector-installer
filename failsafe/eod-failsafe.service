@@ -1,0 +1,42 @@
+[Unit]
+Description=Tester EOD Failsafe (cancel orders, flatten positions)
+Documentation=https://github.com/The-Dean-Andrikut-1/connector-installer
+# Not a hard dependency: the failsafe must still run when the connector is down.
+# That independence is the whole point of the feature.
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/home/ubuntu/tradovate
+
+# Uses the connector's virtualenv, which already has requests and python-dotenv.
+ExecStart=/home/ubuntu/tradovate/venv/bin/python3 /home/ubuntu/failsafe/eod_failsafe.py
+
+# Worst case: 30s cancel confirmation + two 5s settles + retries + HTTP timeouts.
+# Generous ceiling so a slow broker never truncates a flatten mid-run.
+TimeoutStartSec=300
+
+# The script decides its own outcome and alerts on failure. Never auto-restart:
+# a restart loop would re-enter the flatten path repeatedly.
+Restart=no
+
+# Hardening. The script needs to read ~/tradovate/.env and write failsafe.log
+# and .failsafe_state there; nothing else on the box.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/ubuntu/tradovate
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=eod-failsafe
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,31 @@
+[Unit]
+Description=Hourly wake-up for the Tester EOD Failsafe
+Documentation=https://github.com/The-Dean-Andrikut-1/connector-installer
+
+[Timer]
+# Fires hourly at :10. The timer is deliberately dumb — it does NOT know about
+# trading hours or timezones. The script itself checks the America/Chicago wall
+# clock and exits silently unless it is inside its action window
+# (FAILSAFE_TIME to FAILSAFE_TIME + 60 min).
+#
+# Why not a single daily timer at 20:10 UTC? Because 20:10 UTC is 15:10 Chicago
+# only during daylight saving. From November to March it is 14:10 Chicago —
+# an hour before settle, mid-session. Waking hourly and gating in-script on
+# zoneinfo is correct year-round.
+#
+# The hourly cadence also provides retry: if a run fails or the broker is
+# unreachable at 15:10, the 16:10 wake-up tries again while the window is
+# still open.
+OnCalendar=*-*-* *:10:00
+
+# Tighter than the 1-minute default so the 15:10 run is not fuzzed late.
+AccuracySec=30s
+
+# No catch-up runs after downtime. A missed wake-up is picked up by the next
+# hour anyway, and only if the window is still open.
+Persistent=false
+
+Unit=eod-failsafe.service
+
+[Install]
+WantedBy=timers.target
